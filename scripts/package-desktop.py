@@ -13,7 +13,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '45.2.3'
+SHELL_PACKAGE = ROOT / 'desktop/shell/package.json'
+VERSION = json.loads(SHELL_PACKAGE.read_text(encoding='utf-8'))['devDependencies']['electron']
 TARGETS = {
     'linux-amd64': ('linux', 'amd64', 'electron', 'kiwix-serve'),
     'linux-arm64': ('linux', 'arm64', 'electron', 'kiwix-serve'),

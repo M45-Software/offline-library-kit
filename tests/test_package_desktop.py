@@ -37,7 +37,8 @@ class DesktopPackage(unittest.TestCase):
             root = Path(tmp)
             runtime, reader, output = root / 'runtime', root / 'reader', root / 'app'
             runtime.mkdir(); reader.mkdir()
-            (runtime / 'version').write_text(module.VERSION)
+            lock = json.loads((ROOT / 'desktop/shell/package-lock.json').read_text(encoding='utf-8'))
+            (runtime / 'version').write_text(lock['packages']['node_modules/electron']['version'])
             (runtime / 'electron').write_bytes(elf())
             (runtime / 'LICENSE').write_text('license')
             (runtime / 'LICENSES.chromium.html').write_text('licenses')
