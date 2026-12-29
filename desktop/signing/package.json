@@ -4,6 +4,6 @@
   "private": true,
   "description": "Local macOS signing tools for Offline Library",
   "devDependencies": {
-    "@electron/osx-sign": "2.7.2"
+    "@electron/osx-sign": "2.7.3"
   }
 }
